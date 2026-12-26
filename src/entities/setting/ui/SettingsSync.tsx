@@ -2,8 +2,7 @@ import type { GeneralSettings } from '@/shared/api'
 import type { Appearance } from '@/shared/config'
 import type { ReactNode } from 'react'
 
-import { useEffect, useLayoutEffect, useState } from 'react'
-import { MotionConfig, MotionGlobalConfig } from 'motion/react'
+import { useLayoutEffect, useState } from 'react'
 
 import { ACCENT_COLOR_MAP } from '@/entities/user/@x/setting'
 
@@ -41,13 +40,5 @@ export const SettingsSync = ({ children }: { children: ReactNode }) => {
     setStoredAppearance(appearance)
   }, [theme, fontSize, animations, accentColor, prefersDark])
 
-  useEffect(() => {
-    MotionGlobalConfig.skipAnimations = animations === 'off'
-  }, [animations])
-
-  return (
-    <MotionConfig reducedMotion={animations === 'on' ? 'never' : 'user'}>
-      {children}
-    </MotionConfig>
-  )
+  return children
 }

@@ -1,9 +1,11 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, MouseEvent } from 'react'
 
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog'
 import { cn } from 'cn'
 
 import { Button } from './Button'
+
+const preventFocusLoss = (e: MouseEvent) => e.preventDefault()
 
 const AlertDialog = AlertDialogPrimitive.Root
 
@@ -64,6 +66,7 @@ const AlertDialogCancel = ({
   ...props
 }: ComponentProps<typeof Button>) => (
   <AlertDialogPrimitive.Close
+    onMouseDown={preventFocusLoss}
     render={
       <Button
         className={cn(

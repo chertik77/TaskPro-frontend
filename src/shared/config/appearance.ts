@@ -1,7 +1,5 @@
 import type { Appearance } from './appearance-bootstrap'
 
-import { MotionGlobalConfig } from 'motion/react'
-
 import {
   APPEARANCE_STORAGE_KEY,
   applyAppearance,
@@ -49,7 +47,6 @@ export const setStoredAppearanceActive = (active: boolean) =>
 export const resetAppearance = () => {
   setStoredAppearanceActive(false)
   applyAppearance(DEFAULT_APPEARANCE)
-  MotionGlobalConfig.skipAnimations = false
 }
 
 export const isMotionReduced = () => {

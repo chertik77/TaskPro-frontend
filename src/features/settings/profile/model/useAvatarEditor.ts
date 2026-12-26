@@ -3,6 +3,7 @@ import type { AvatarEditorRef, Position } from 'react-avatar-editor'
 import { useRef, useState } from 'react'
 import { useMotionValue, useMotionValueEvent, useSpring } from 'motion/react'
 
+import { isMotionReduced } from '@/shared/config'
 import { toast } from '@/shared/lib'
 
 import {
@@ -70,7 +71,15 @@ export const useAvatarEditor = () => {
 
   const rotateClockwise = () => {
     setQuarterTurns(prevTurns => prevTurns + 1)
-    targetRotate.set(targetRotate.get() + 90)
+
+    const nextRotate = targetRotate.get() + 90
+
+    if (isMotionReduced()) {
+      targetRotate.jump(nextRotate)
+      rotateSpring.jump(nextRotate)
+    } else {
+      targetRotate.set(nextRotate)
+    }
   }
 
   const getCroppedAvatar = (onCropped: (avatar: Blob) => void) =>

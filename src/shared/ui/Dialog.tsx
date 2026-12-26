@@ -1,8 +1,10 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps, MouseEvent } from 'react'
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { cn } from 'cn'
 import { XIcon } from 'lucide-react'
+
+const preventFocusLoss = (e: MouseEvent) => e.preventDefault()
 
 const Dialog = DialogPrimitive.Root
 
@@ -15,6 +17,7 @@ const DialogContent = ({
 }: DialogPrimitive.Popup.Props) => (
   <DialogPrimitive.Portal>
     <DialogPrimitive.Backdrop
+      onMouseDown={preventFocusLoss}
       className='modal-backdrop fixed inset-0 isolate z-50'
     />
     <DialogPrimitive.Popup
@@ -30,6 +33,7 @@ const DialogContent = ({
       {...props}>
       {children}
       <DialogPrimitive.Close
+        onMouseDown={preventFocusLoss}
         className='focus-visible:styled-outline absolute top-3.5 right-3.5'
         aria-label='Close'>
         <XIcon className='size-4.5' />

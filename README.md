@@ -50,8 +50,9 @@ interface.
   there is no flash of the wrong theme on load.
 
 - **Motion:**
-  Animated dialogs, board transitions and micro-interactions built with Motion,
-  respecting the user's reduced-motion preference.
+  Lightweight CSS transitions for dialogs and micro-interactions, with Motion
+  powering the welcome page and avatar editor, all respecting the user's
+  animation setting and reduced-motion preference.
 
 - **Profile Management:**
   Update profile details and crop a new avatar in place before uploading.

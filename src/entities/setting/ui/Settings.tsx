@@ -1,12 +1,8 @@
-import type { Variants } from 'motion/react'
 import type { ReactNode } from 'react'
 
 import { ScrollArea } from '@base-ui/react/scroll-area'
 import { cn } from 'cn'
-import { stagger } from 'motion/react'
-import * as m from 'motion/react-m'
 
-import { EASE_OUT } from '@/shared/lib'
 import {
   Loader,
   Select,
@@ -28,21 +24,6 @@ type ChildrenProps = {
   className?: string
 }
 
-const container: Variants = {
-  hidden: {},
-  show: { transition: { delayChildren: stagger(0.05) } }
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0, transition: { ease: EASE_OUT } },
-  exit: {
-    opacity: 0,
-    scale: 0.98,
-    transition: { duration: 0.15, ease: EASE_OUT }
-  }
-}
-
 const Section = ({ title, children, isLoading }: SectionProps) => (
   <div
     className='bg-white-soft border-accent dark:border-accent/50 tablet:p-6 flex
@@ -53,24 +34,12 @@ const Section = ({ title, children, isLoading }: SectionProps) => (
         Loading...
       </div>
     ) : (
-      <m.div
-        key='content'
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        className='flex min-h-0 flex-1 flex-col'>
+      <div className='flex min-h-0 flex-1 flex-col'>
         <h2 className='mb-7 shrink-0 text-xl'>{title}</h2>
         <ScrollArea.Root className='min-h-0 flex-1'>
           <ScrollArea.Viewport className='h-full'>
             <ScrollArea.Content className='pr-2'>
-              <m.div
-                variants={container}
-                initial='hidden'
-                animate='show'
-                className='space-y-3.5'>
-                {children}
-              </m.div>
+              <div className='space-y-3.5'>{children}</div>
             </ScrollArea.Content>
           </ScrollArea.Viewport>
           <ScrollArea.Scrollbar
@@ -82,7 +51,7 @@ const Section = ({ title, children, isLoading }: SectionProps) => (
             />
           </ScrollArea.Scrollbar>
         </ScrollArea.Root>
-      </m.div>
+      </div>
     )}
   </div>
 )
@@ -92,19 +61,14 @@ const SubTitle = ({ children, className }: ChildrenProps) => (
 )
 
 const Item = ({ children, className }: ChildrenProps) => (
-  <m.div
-    layout
-    variants={itemVariants}
-    initial='hidden'
-    animate='show'
-    exit='exit'
+  <div
     className={cn(
       `tablet:flex tablet:items-start tablet:justify-between tablet:gap-5 grid
       grid-cols-[1fr_auto] items-center gap-x-3 gap-y-3 p-2`,
       className
     )}>
     {children}
-  </m.div>
+  </div>
 )
 
 const Content = ({ children, className }: ChildrenProps) => (
