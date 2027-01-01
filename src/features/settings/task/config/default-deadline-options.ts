@@ -1,6 +1,6 @@
-import type { SettingTypes } from '@/entities/setting'
+import type { SettingOption } from '@/entities/setting'
 
-export const DEFAULT_DEADLINE_OPTIONS: SettingTypes.Option[] = [
+export const DEFAULT_DEADLINE_OPTIONS: SettingOption[] = [
   { value: 'none', label: 'None' },
   { value: 'today', label: 'Today' },
   { value: 'tomorrow', label: 'Tomorrow' },

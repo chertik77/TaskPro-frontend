@@ -1,10 +1,10 @@
-import type { SettingTypes } from '@/entities/setting'
+import type { SettingDefinition } from '@/entities/setting'
 import type { TaskSettings } from '@/shared/api'
 
 import { CARD_DENSITY_OPTIONS } from './card-density-options'
 import { DEFAULT_DEADLINE_OPTIONS } from './default-deadline-options'
 
-export const TASK_SETTINGS: SettingTypes.SettingDefinition<
+export const TASK_SETTINGS: SettingDefinition<
   TaskSettings,
   'defaultPriority'
 >[] = [

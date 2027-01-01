@@ -1,4 +1,4 @@
-export * as SettingTypes from './model/types'
+export { type SettingDefinition, type SettingOption } from './model/types'
 export { Settings } from './ui/Settings'
 export { SettingsSync } from './ui/SettingsSync'
 export { settingQueries } from './api/queries'

@@ -8,27 +8,32 @@ import {
   Duckduckgo,
   Ecosia,
   FirefoxBrowser,
+  Ladybird,
   MicrosoftEdge,
   Opera,
   Safari,
   SamsungBrowser,
   Vivaldi
 } from '@thesvg/react'
+import { BrowserName } from 'ua-parser-js/enums'
 
-export const BROWSER_ICONS: Record<string, ElementType> = {
-  Chrome,
-  Safari,
-  Firefox: FirefoxBrowser,
-  Edge: MicrosoftEdge,
-  Brave: BraveBrowser,
-  Opera,
-  Bing,
-  Vivaldi,
-  DuckDuckGo: Duckduckgo,
-  Chromium,
-  Ecosia,
-  'Samsung Internet': SamsungBrowser,
-  'Mobile Chrome': Chrome,
-  'Mobile Firefox': FirefoxBrowser,
-  'Mobile Safari': Safari
-} as const
+type BrowserNameValue = (typeof BrowserName)[keyof typeof BrowserName]
+
+export const BROWSER_ICONS: Partial<Record<BrowserNameValue, ElementType>> = {
+  [BrowserName.CHROME]: Chrome,
+  [BrowserName.CHROME_MOBILE]: Chrome,
+  [BrowserName.SAFARI]: Safari,
+  [BrowserName.SAFARI_MOBILE]: Safari,
+  [BrowserName.FIREFOX]: FirefoxBrowser,
+  [BrowserName.FIREFOX_MOBILE]: FirefoxBrowser,
+  [BrowserName.EDGE]: MicrosoftEdge,
+  [BrowserName.BRAVE]: BraveBrowser,
+  [BrowserName.OPERA]: Opera,
+  [BrowserName.BING]: Bing,
+  [BrowserName.VIVALDI]: Vivaldi,
+  [BrowserName.DUCKDUCKGO]: Duckduckgo,
+  [BrowserName.CHROMIUM]: Chromium,
+  [BrowserName.ECOSIA]: Ecosia,
+  [BrowserName.SAMSUNG]: SamsungBrowser,
+  [BrowserName.LADYBIRD]: Ladybird
+}

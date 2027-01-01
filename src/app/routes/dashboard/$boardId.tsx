@@ -2,11 +2,11 @@ import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
 
 import { Board } from '@/widgets/kanban-board'
 
-import { TaskContracts } from '@/entities/task'
+import { TaskSearchSchema } from '@/entities/task'
 
 export const Route = createFileRoute('/dashboard/$boardId')({
   component: Board,
-  validateSearch: TaskContracts.TaskSearchSchema,
+  validateSearch: TaskSearchSchema,
   search: {
     middlewares: [
       stripSearchParams({

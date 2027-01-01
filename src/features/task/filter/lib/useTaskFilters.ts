@@ -1,9 +1,9 @@
-import type { TaskTypes } from '@/entities/task'
+import type { TaskArrayFilterKey, TaskSearchSchema } from '@/entities/task'
 
 import { useNavigate, useSearch } from '@tanstack/react-router'
 
-type Filters = TaskTypes.TaskSearchSchema
-type ArrayKey = TaskTypes.TaskArrayFilterKey
+type Filters = TaskSearchSchema
+type ArrayKey = TaskArrayFilterKey
 
 const DEFAULT_FILTERS: Filters = {
   search: '',

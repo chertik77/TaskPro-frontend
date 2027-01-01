@@ -1,6 +1,6 @@
-import type { SettingTypes } from '@/entities/setting'
+import type { SettingOption } from '@/entities/setting'
 
-export const MAX_LABELS_SHOWN_OPTIONS: SettingTypes.Option[] = [
+export const MAX_LABELS_SHOWN_OPTIONS: SettingOption[] = [
   { value: '0', label: 'All' },
   { value: '1', label: '1' },
   { value: '2', label: '2' },

@@ -1,4 +1,4 @@
-import type { UserTypes } from '@/entities/user'
+import type { InferredSession } from '@/entities/user'
 
 import { useQuery } from '@tanstack/react-query'
 
@@ -11,7 +11,7 @@ import { RevokeSessionButton } from './RevokeSessionButton'
 import { SessionMeta } from './SessionMeta'
 
 type SessionsListProps = {
-  sessions: UserTypes.InferredSession[] | undefined
+  sessions: InferredSession[] | undefined
 }
 
 export const SessionsList = ({ sessions }: SessionsListProps) => {

@@ -1,4 +1,4 @@
-import type { SettingTypes } from '@/entities/setting'
+import type { SettingDefinition } from '@/entities/setting'
 import type { GeneralSettings } from '@/shared/api'
 
 import { BOARD_BACKGROUND_BLUR_OPTIONS } from './board-background-blur-options'
@@ -8,7 +8,7 @@ import { FIRST_DAY_WEEK_OPTIONS } from './first-day-week-options'
 import { FONT_SIZE_OPTIONS } from './font-size-options'
 import { THEME_OPTIONS } from './theme-options'
 
-export const GENERAL_SETTINGS: SettingTypes.SettingDefinition<
+export const GENERAL_SETTINGS: SettingDefinition<
   GeneralSettings,
   'accentColor'
 >[] = [

@@ -1,4 +1,4 @@
-export * as UserTypes from './model/types'
+export { type InferredSession } from './model/types'
 export { DEFAULT_AVATAR_URL } from './config/default-avatar-url'
 export { sessionQueries } from './api/queries'
 export { useMe } from './model/useMe'

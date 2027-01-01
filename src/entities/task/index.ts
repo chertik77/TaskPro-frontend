@@ -1,5 +1,5 @@
-export * as TaskTypes from './model/types'
-export * as TaskContracts from './model/contract'
+export { type TaskArrayFilterKey } from './model/types'
+export { TaskSearchSchema } from './model/contract'
 export { TASK_DEADLINES, type TaskDeadline } from './config/deadline'
 export { getTaskPriorityColor } from './lib/priority-colors'
 export { parseDeadline, serializeDeadline } from './lib/deadline-day'

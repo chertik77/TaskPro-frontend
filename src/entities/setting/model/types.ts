@@ -4,7 +4,7 @@ type KeysOfType<T, TValue> = {
   [K in keyof T]-?: NonNullable<T[K]> extends TValue ? K : never
 }[keyof T]
 
-export type Option = {
+export type SettingOption = {
   value: string
   label: string
 }
@@ -18,7 +18,7 @@ export type SettingDefinition<
       key: KeysOfType<SettingsKeys<T>, string | number>
       title: string
       description: string
-      options: Option[]
+      options: SettingOption[]
     }
   | {
       type: 'switch'

@@ -10,3 +10,5 @@ export const TaskSearchSchema = v.object({
   deadline: v.optional(v.fallback(v.array(v.picklist(TASK_DEADLINES)), []), []),
   labels: v.optional(v.fallback(v.array(v.string()), []), [])
 })
+
+export type TaskSearchSchema = v.InferOutput<typeof TaskSearchSchema>
